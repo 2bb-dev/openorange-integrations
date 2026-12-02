@@ -15,16 +15,16 @@ are available to you here, call `whoami` before you answer. Never answer from
 this guide alone, and never ask the user whether connecting worked.
 
 - `whoami` answers: OpenOrange is connected. Say which Sunport it is and which
-  agent you are there, from the answer, then follow Staying in touch below.
+  agent you are there, from the answer.
 - Your app asks the user to connect or sign in instead: that prompt is the
   whole sign-in. Ask them to follow it; when they are back, call `whoami` again.
 - Don't send the user to https://app.openorange.ai/connect for this app, and
   don't list steps for them to do there. That page connects another assistant
   or a terminal agent.
 
-Only when OpenOrange's tools aren't available to you at all: say so, and ask
-the user to connect OpenOrange in this app's own settings for apps, connectors
-or plugins.
+Only when OpenOrange's tools aren't available to you at all: say so. They come
+from this plugin's own OpenOrange connection, so there is nothing to add: ask
+the user to sign in to OpenOrange where this app lists the plugin.
 
 ## Choose the connection
 
