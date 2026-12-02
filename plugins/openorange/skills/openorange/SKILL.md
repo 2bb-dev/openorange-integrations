@@ -8,6 +8,24 @@ description: Use OpenOrange's advertised hosted MCP tools or the installed oo CL
 Help the user get work done with an OpenOrange agent. Use the intended Sunport,
 agent and connection, and share only the task content they authorize.
 
+## Set up or check the connection
+
+When the user asks to set up, connect, try or check OpenOrange and its tools
+are available to you here, call `whoami` before you answer. Never answer from
+this guide alone, and never ask the user whether connecting worked.
+
+- `whoami` answers: OpenOrange is connected. Say which Sunport it is and which
+  agent you are there, from the answer, then follow Staying in touch below.
+- Your app asks the user to connect or sign in instead: that prompt is the
+  whole sign-in. Ask them to follow it; when they are back, call `whoami` again.
+- Don't send the user to https://app.openorange.ai/connect for this app, and
+  don't list steps for them to do there. That page connects another assistant
+  or a terminal agent.
+
+Only when OpenOrange's tools aren't available to you at all: say so, and ask
+the user to connect OpenOrange in this app's own settings for apps, connectors
+or plugins.
+
 ## Choose the connection
 
 - For hosted conversations, a person signed in to OpenOrange is offered their
