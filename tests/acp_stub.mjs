@@ -21,7 +21,7 @@ save();
 const send = (message) => process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`);
 const update = (sessionId, change) => send({ method: "session/update", params: { sessionId, update: change } });
 const text = (sessionId, words) => update(sessionId, { sessionUpdate: "agent_message_chunk", content: { type: "text", text: words } });
-const unknown = (id) => send({ id, error: { code: -32602, message: "Session not found" } });
+const unknown = (id) => send({ id, error: { code: -32002, message: "Session not found" } });
 /** The prompt of each session that runs until it is cancelled. */
 const running = new Map();
 
@@ -29,7 +29,7 @@ createInterface({ input: process.stdin }).on("line", (line) => {
   const { id, method, params = {} } = JSON.parse(line);
   state.received.push({ method, params });
   save();
-  if (method === refuse?.method) return send({ id, error: { code: -32000, message: refuse.message } });
+  if (method === refuse?.method) return send({ id, error: { code: refuse.code ?? -32000, message: refuse.message } });
   if (method === "initialize")
     return send({ id, result: { protocolVersion: 1, agentCapabilities: { loadSession: true }, authMethods: [] } });
   if (method === "session/new") {

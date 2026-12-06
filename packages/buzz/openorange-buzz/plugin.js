@@ -72,7 +72,8 @@ async function turn(delivery, kit, bridges, saved) {
       try {
         await acp.request("session/resume", { sessionId: kept.session, cwd: "/", mcpServers: [] });
         acp.open.add(kept.session);
-      } catch {
+      } catch (error) {
+        if (error.code !== -32002) throw error; // oo's NOT_FOUND; other failures keep the conversation for a retry
         kept = undefined; // archived or gone on the Sunport: start over, shown the conversation again
       }
     }
@@ -216,7 +217,7 @@ function createBridge(spawn, target) {
         const waiting = pending.get(message.id);
         pending.delete(message.id);
         if (!waiting) return;
-        if (message.error) waiting.reject(new Error(message.error.message || "oo refused the request"));
+        if (message.error) waiting.reject(Object.assign(new Error(message.error.message || "oo refused the request"), { code: message.error.code }));
         else waiting.resolve(message.result);
       } else if (message.method === "session/update") {
         updates.get(message.params?.sessionId)?.(message.params.update ?? {});
