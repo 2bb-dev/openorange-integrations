@@ -227,7 +227,8 @@ test("someone else's mention is ignored and starts nothing", async (t) => {
 });
 
 test("after Buzz restarts, the thread's saved session resumes; one the Sunport no longer has starts over", async (t) => {
-  const here = computer(t);
+  const env = {};
+  const here = computer(t, { env });
   let buzz = here.start();
   await buzz.type.run(mention("@Clem remember this", "root-1").delivery);
   await buzz.stop();
@@ -238,6 +239,16 @@ test("after Buzz restarts, the thread's saved session resumes; one the Sunport n
   assert.equal(stub.starts.length, 2);
   assert.deepEqual(stub.received.filter((message) => message.method === "session/resume").map((message) => message.params.sessionId), ["session-1"]);
 
+  await buzz.stop();
+  env.ACP_STUB_REFUSE = JSON.stringify({ method: "session/resume", code: -32603, message: "The Sunport is temporarily unavailable" });
+  buzz = here.start();
+  await assert.rejects(buzz.type.run(mention("@Clem continue", "root-1").delivery), { message: "The Sunport is temporarily unavailable" });
+  assert.match(buzz.replies.at(-1).text, /temporarily unavailable/);
+  await buzz.stop();
+  delete env.ACP_STUB_REFUSE;
+  buzz = here.start();
+  await buzz.type.run(mention("@Clem try again", "root-1").delivery);
+  assert.deepEqual(buzz.replies.map((reply) => reply.text), ["Turn 3 of session-1."]);
   await buzz.stop();
   here.forget("session-1");
   buzz = here.start();
