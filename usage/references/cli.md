@@ -97,25 +97,19 @@ not establish that a downloadable file exists.
 
 ## Coding sessions
 
-When the user requests coding work, inspect available sessions and choose the
-intended one. Starting or sending work may execute code and consume usage.
-A session runs on a machine the Sunport's people share: `code machines` lists
-the ones you work on and `code folders MACHINE` the folders there; it works in
-the chosen folder itself, so others on that machine see its changes at once.
+For coding work, choose a coding agent you can access and confirm which
+repository it should work on. Use [Tasks and follow-ups](#tasks-and-follow-ups)
+to open or continue a chat with that agent. Its work can change files on its
+machine and consume usage.
 
 ```sh
-oo --sunport SUNPORT_URL code machines
-oo --sunport SUNPORT_URL code folders MACHINE
-oo --sunport SUNPORT_URL code list
-oo --sunport SUNPORT_URL code start --machine MACHINE --folder FOLDER --message "USER_REQUESTED_TASK" --wait
-oo --sunport SUNPORT_URL code send SESSION_ID --message "REQUESTED_FOLLOW_UP" --wait
-oo --sunport SUNPORT_URL code get SESSION_ID
+oo --sunport SUNPORT_URL chat follow THREAD_ID --run RUN_ID
 ```
 
-Use `code wait SESSION_ID` to follow accepted work, or `code cancel SESSION_ID`
-when cancellation is requested. Check the result of the current task; a timeout
-does not cancel it. For a selected Code input file, use `files upload PATH --for code`
-and the returned attachment according to command help.
+Use the thread and run IDs for the message you sent. Read the result with
+`chat get THREAD_ID` and send follow-ups to that thread. To attach a file,
+follow [Selected task files](#selected-task-files). For work from retired
+OpenOrange Code sessions, see the [migration guide](https://openorange.ai/openorange-code/).
 
 ## Your sessions and progress
 
