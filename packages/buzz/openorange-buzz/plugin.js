@@ -133,7 +133,7 @@ function message(delivery, conversation, prompt, first) {
   // A wake has no message of a person's: Buzz's text for it is all there is.
   if (!event) return prompt;
   const said = saidTo(event.content, agent.name) || "(mentioned you without a message)";
-  const earlier = unseen(prompt, agent.pubkey, event.id);
+  const earlier = unseen(prompt, agent.pubkey, event);
   return [
     said,
     earlier.length ? `Earlier in this Buzz thread:\n${earlier.join("\n")}` : "",
@@ -151,18 +151,65 @@ function saidTo(content, name) {
   return text.trim();
 }
 
-/** The messages Buzz's prompt lists as not yet shown, as "name: text" lines, without the agent's own. */
-function unseen(prompt, own, current) {
+/** The messages Buzz's prompt lists as not yet shown, without the agent's own, as quotedTalk quotes them. The mention's
+ * author is the sender, named as Buzz's record of the mention names them: the first line of its <buzz-event>, which
+ * Buzz Desktop 1.0.2 to 1.0.11 follow with a Request line. */
+function unseen(prompt, own, event) {
   const found = /<(thread-context|conversation-context)>\n([\s\S]*?)\n<\/\1>/.exec(prompt);
   if (!found) return [];
   try {
     const messages = JSON.parse(found[2]).messages;
-    return (Array.isArray(messages) ? messages : [])
-      .filter((item) => item && item.pubkey !== own && item.id !== current && typeof item.content === "string" && item.content.trim())
-      .map((item) => `${item.display_name || item.name || "Someone"}: ${item.content.trim()}`);
+    const said = (Array.isArray(messages) ? messages : [])
+      .filter((item) => item && item.pubkey !== own && item.id !== event.id && typeof item.content === "string" && item.content.trim())
+      .map((item) => ({ authorId: item.pubkey, author: authorName(item), text: item.content.trim() }));
+    const mentioned = /<buzz-event>\n([^\n]*)\n[\s\S]*?<\/buzz-event>/.exec(prompt);
+    return quotedTalk(said, { id: event.pubkey, label: authorName(mentioned ? JSON.parse(mentioned[1]) : {}) });
   } catch {
     return [];
   }
+}
+
+/** The name a record in Buzz's prompt gives its author. */
+const authorName = (record) => record.display_name || record.name || "Someone";
+
+/** Every line break Unicode has (its mandatory breaks): a model may read any of them as a new line. */
+const LINE_BREAKS = /\r\n|[\n\v\f\r\u0085\u2028\u2029]/g;
+
+/** An author's name as a quoted line starts with it: on one line, and with no `:`, which ends the name there. */
+function talkLabel(name) {
+  return String(name).replace(LINE_BREAKS, " ").replace(/[:;\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) || "unknown";
+}
+
+/** Format and invisible characters: they change no name as it reads. */
+const INVISIBLE = /[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu;
+
+/** A name as names are compared: NFKC, case folded, with no invisible characters and no spaces, so two that read the
+ * same are one, however their words are spaced. */
+function nameKey(name) {
+  return name.replace(INVISIBLE, "").normalize("NFKC").toUpperCase().toLowerCase().normalize("NFKC").replace(/\s/g, "");
+}
+
+/** How a turn names its authors and its sender (talkLabel). The sender's name is theirs alone: another author whose name
+ * reads the same (nameKey), and authors who share a name, get the start of their pubkey after it. */
+function talkNames(authors, sender) {
+  const names = new Map([...authors, sender].map((author) => [author.id, talkLabel(author.label)]));
+  const holders = new Map();
+  for (const name of names.values()) {
+    const key = nameKey(name);
+    holders.set(key, (holders.get(key) ?? 0) + 1);
+  }
+  return (id) => {
+    const name = names.get(id);
+    return id === sender.id || holders.get(nameKey(name)) === 1 ? name : `${name} (${String(id).slice(0, 8)})`;
+  };
+}
+
+/** What others said, as a Sunport quotes a group's talk to its agent: one entry per message, which starts a line with its
+ * author's name (talkNames) and indents its further lines, so only this plugin starts a line with a name. The sender
+ * keeps their name with no message here too: their own words come first and unnamed. */
+function quotedTalk(messages, sender) {
+  const shown = talkNames(messages.map((message) => ({ id: message.authorId, label: message.author })), sender);
+  return messages.map((message) => `${shown(message.authorId)}: ${message.text.replace(LINE_BREAKS, "\n    ")}`);
 }
 
 /** What to tell the owner when a turn fails. */
