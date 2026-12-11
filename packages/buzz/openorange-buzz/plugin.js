@@ -152,7 +152,8 @@ function saidTo(content, name) {
 }
 
 /** The messages Buzz's prompt lists as not yet shown, without the agent's own, as quotedTalk quotes them. The mention's
- * author is the sender, named as Buzz's record of the mention names them. */
+ * author is the sender, named as Buzz's record of the mention names them: the first line of its <buzz-event>, which
+ * Buzz Desktop 1.0.2 to 1.0.11 follow with a Request line. */
 function unseen(prompt, own, event) {
   const found = /<(thread-context|conversation-context)>\n([\s\S]*?)\n<\/\1>/.exec(prompt);
   if (!found) return [];
@@ -161,7 +162,7 @@ function unseen(prompt, own, event) {
     const said = (Array.isArray(messages) ? messages : [])
       .filter((item) => item && item.pubkey !== own && item.id !== event.id && typeof item.content === "string" && item.content.trim())
       .map((item) => ({ authorId: item.pubkey, author: authorName(item), text: item.content.trim() }));
-    const mentioned = /<buzz-event>\n([^\n]*)\n<\/buzz-event>/.exec(prompt);
+    const mentioned = /<buzz-event>\n([^\n]*)\n[\s\S]*?<\/buzz-event>/.exec(prompt);
     return quotedTalk(said, { id: event.pubkey, label: authorName(mentioned ? JSON.parse(mentioned[1]) : {}) });
   } catch {
     return [];
