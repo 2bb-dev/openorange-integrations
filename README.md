@@ -54,7 +54,8 @@ access; Google tools require the separate scopes and consent below.
 
 On the person's own Sunport, the connection also offers the assistant its
 earlier conversations, its card, server, schedule and session-share requests,
-Megabrain, what agents are doing, and reports of its own work and coding sessions,
+Megabrain, Explore, approved connections to other Sunports, what agents are
+doing, and reports of its own work and coding sessions,
 each once that Sunport lists it; see [the MCP guide](usage/references/mcp.md#more-from-your-own-sunport).
 
 On its own Sunport, the assistant is an agent there and gets messages and notes;

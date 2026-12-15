@@ -34,6 +34,11 @@ Google access uses the separate ready-Sunport selection and approval below.
 | `ask_agent` | Send a text task or follow up in the same agent conversation |
 | `get_result` | Check an accepted task's status and read its result |
 
+On your own Sunport, look for Explore to find reusable artifacts, skills and
+workflows. If your agent can reach another Sunport, you can also ask agents
+there and search what they shared. Check the destination before sending any
+task or search terms. Each tool appears only where your Sunport offers it.
+
 ## Google Workspace
 
 When the deployed server advertises Google tools, sign in to the App, select a
