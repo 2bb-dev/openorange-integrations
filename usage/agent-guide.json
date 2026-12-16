@@ -1,6 +1,7 @@
 {
-  "layer": "32162c6a0fd335e681b9a32b05bdb0fd03961abc",
-  "version": 8,
+  "layer": "e731f221085fe604e718dabe2cb2ae57d7064bc8",
+  "version": 9,
+  "purpose": "OpenOrange is the person's Sunport, where their AI agents work. Use it when they ask about their own company, projects, or earlier work and decisions, want something handed to an agent or done in the background, or name an agent here. If you have megabrain_search, it searches what their people and agents know: try it first. To hand work over, list_agents shows who can take it, ask_agent sends it and get_result collects the answer. What you can do well yourself needs no agent.",
   "checkEveryMinutes": 30,
   "stayInTouch": [
     {

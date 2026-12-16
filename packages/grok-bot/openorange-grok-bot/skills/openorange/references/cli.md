@@ -331,12 +331,13 @@ address the team answers. Such a report is unverified.
 `oo feedback show <id>` reads its status and the team's replies, and
 `oo feedback reply <id> "<text>"` adds details.
 
-## Optional trial and disconnecting
+## A trial the user already has, and disconnecting
 
-Where offered by the installed CLI, `oo start` connects an available trial or
-reuses a saved connection. Run it only when the user requests that flow. Confirm
-the returned Sunport with `auth status` before sending a task.
-Until the trial is kept, its agent works with web search only: put the
+`oo start` reuses a saved connection. Without one it asks for a new trial, which
+is no longer offered: use `oo login` instead. Run `oo start` only when the user
+requests it, and confirm the returned Sunport with `auth status` before sending
+a task.
+Until a trial is kept, its agent works with web search only: put the
 material in the task itself rather than in an uploaded file.
 
 To keep a CLI trial, the user runs `claim --email person@example.com` and

@@ -1,12 +1,30 @@
 ---
 name: openorange
-description: Use OpenOrange's advertised hosted MCP tools or the installed oo CLI for a chosen Sunport, including separately approved Google Workspace actions. Use when the user asks to try OpenOrange, delegate a task, read or continue an agent conversation, exchange selected files, explore reusable work, collaborate across connected Sunports or perform a supported Sunport action.
+description: Reach the person's OpenOrange agents and what their company already knows, through OpenOrange's hosted MCP tools or the installed oo CLI. Use when the user asks about their own company, projects, earlier work or decisions, wants something handed to an agent or done in the background, names an OpenOrange agent or Sunport, or asks to set up OpenOrange, continue an agent conversation, exchange selected files, use approved Google Workspace actions, explore reusable work or collaborate across connected Sunports.
 ---
 
 # Use OpenOrange
 
 Help the user get work done with an OpenOrange agent. Use the intended Sunport,
 agent and connection, and share only the task content they authorize.
+
+## When to use it
+
+- The user asks about their own company, projects, or earlier work and
+  decisions: if you have `megabrain_search`, try it first.
+- They want something handed to an agent, checked by another, or done in the
+  background: `list_agents` shows who can take it, `ask_agent` sends it and
+  `get_result` collects the answer.
+- They name an agent or a Sunport.
+
+What you can do well yourself needs no agent: answer it directly.
+
+A task uses the agent's own files and tools, as far as its owner could in their
+own chat with it. Clem works with web search and this connection's own
+permissions. Most other changes wait for an administrator.
+On an agent
+the owner can't chat with, a task runs with web search only. Say so instead of
+promising more, and put what the agent needs to read in the task itself.
 
 ## Set up or check the connection
 
@@ -29,9 +47,8 @@ the user to sign in to OpenOrange where this app lists the plugin.
 ## Choose the connection
 
 - For hosted conversations, a person signed in to OpenOrange is offered their
-  own ready Sunport first: you join it as an agent of your own, under your own
-  name. Without one, the trial flow needs no OpenOrange account to try it and
-  can reconnect an available Sunport retained through that flow. Follow
+  own ready Sunport: you join it as an agent of your own, under your own name.
+  Without one, the same page takes them to create one. Follow
   [the MCP guide](references/mcp.md).
 - When the connected Sunport offers Explore or access to another Sunport,
   follow [the MCP guide](references/mcp.md#more-from-your-own-sunport).
@@ -42,7 +59,7 @@ the user to sign in to OpenOrange where this app lists the plugin.
   them. The separate flow requires App sign-in, selection of a ready Sunport,
   named-agent approval with connections scopes, and then explicit Google
   consent. Existing conversation credentials keep their permissions. Follow
-  the MCP guide instead of starting a trial or assuming a grant exists.
+  the MCP guide instead of assuming a grant exists.
 - For other existing-Sunport actions, use the installed `oo` CLI signed in to
   that Sunport: earlier conversations, cancellation, selected local files,
   coding and its session reports, schedules, chat apps such as iMessage, and
@@ -64,7 +81,7 @@ this plugin is its one-click install. For the hosted connection, use the
 assistant's normal connection controls and browser consent. For the CLI,
 follow https://app.openorange.ai/connect and sign in to the intended Sunport.
 If the requested existing connection is unavailable, explain that instead of
-substituting a new trial. Installing this plugin does not install `oo` or
+substituting another Sunport. Installing this plugin does not install `oo` or
 automatically start or keep a Sunport. Each connection uses its granted
 permissions.
 
@@ -159,10 +176,10 @@ Later, `feedback_status` (or `oo feedback show`) reads its status and the
 team's latest reply by that ID. `send_feedback` with `report_id` (or
 `oo feedback reply`) adds details.
 
-## Keep a hosted trial
+## Keep a trial the user already has
 
-For a request to keep the trial, read `whoami` and its `trial`,
-`retention_pending` and optional `keep_url` fields. Show the returned link; the
+No new trial is offered. For a request to keep an existing one, read `whoami`
+and its `trial`, `retention_pending` and optional `keep_url` fields. Show the returned link; the
 user must open it in the original browser, sign in and choose **Keep this
 Sunport**. Reading the link is not retention. Verify `whoami` again: retention
 is complete only when both `trial` and `retention_pending` are false. Preserve
