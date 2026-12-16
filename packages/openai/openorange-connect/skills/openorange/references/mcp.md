@@ -13,8 +13,8 @@ updated for it, and gets messages (below). The Google flow below uses the same n
 
 A task you send uses the agent's own files and tools, as far as its owner could
 in their own chat with it. Clem works with web search and this connection's own
-permissions. Most other changes wait for an administrator, and changes to
-permissions, keys or roles are refused. On an agent
+permissions. Most other changes wait for an administrator.
+On an agent
 the owner can't chat with, a task runs with web search only. Tasks are text.
 
 A browser already on a trial Sunport goes on with it until it ends. Someone who
