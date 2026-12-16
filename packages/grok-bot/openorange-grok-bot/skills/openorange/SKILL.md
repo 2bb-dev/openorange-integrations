@@ -20,9 +20,10 @@ agent and connection, and share only the task content they authorize.
 What you can do well yourself needs no agent: answer it directly.
 
 A task uses the agent's own files and tools, as far as its owner could in their
-own chat with it. On Clem, and on an agent the owner can't chat with, it runs
-with web search only: say so instead of promising more, and put what the agent
-needs to read in the task itself.
+own chat with it. Clem works with web search and this connection's own
+permissions, and what they don't allow waits for an administrator. On an agent
+the owner can't chat with, a task runs with web search only. Say so instead of
+promising more, and put what the agent needs to read in the task itself.
 
 ## Set up or check the connection
 

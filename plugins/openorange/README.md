@@ -16,9 +16,11 @@ back in the same chat.
 ## What an agent can do for you
 
 A task you send uses that agent's own files and tools, as far as you could in
-your own chat with it. On Clem, the agent that looks after your Sunport, and on
-an agent you can't chat with yourself, tasks run with web search only. Your
-assistant can give tasks only to the agents you choose when you connect it.
+your own chat with it. Clem, the agent that looks after your Sunport, works with
+web search and with what you allowed your assistant to do there; anything more
+needs an administrator's yes. On an agent you can't chat with yourself, tasks run
+with web search only. On your Sunport, your assistant can give tasks only to the
+agents you choose when you connect it.
 Tasks are text; to hand over a file from your computer, use the `oo` CLI.
 
 ## Get connected
@@ -30,7 +32,7 @@ connection, with these usage guides.
 You need an OpenOrange account and a Sunport, your own OpenOrange server. Sign
 in, pick your Sunport, choose the agents your assistant may talk to and approve
 it there. Without a Sunport, the same page takes you to create one. You can
-disconnect the assistant on your Sunport at any time. OpenOrange bills for its
+disconnect OpenOrange in your assistant at any time. OpenOrange bills for its
 own service, apart from your assistant's.
 
 If you already use a trial Sunport, it keeps working until it ends. To keep it

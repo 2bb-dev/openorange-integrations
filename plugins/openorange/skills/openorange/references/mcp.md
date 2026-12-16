@@ -7,15 +7,18 @@ A person signs in to OpenOrange and picks their own Sunport (an OpenOrange
 server), for any assistant, then approves the assistant on that Sunport as a
 named connected agent of its own, named as the assistant calls itself
 ("ChatGPT", "Claude"). They choose there which agents it may talk to. Without a
-Sunport, the same page takes them to create one. That connection lasts up to 90
-days, or 24 hours on a Sunport not yet updated for it, and gets messages
-(below). The Google flow below uses the same named-agent approval.
+Sunport, the same page takes them to create one. That connection stays while it
+is used and lapses after 90 days unused, or lasts 24 hours on a Sunport not yet
+updated for it, and gets messages (below). The Google flow below uses the same named-agent approval.
 
 A task you send uses the agent's own files and tools, as far as its owner could
-in their own chat with it. On Clem, and on an agent the owner can't chat with,
-it runs with web search only. Tasks are text.
+in their own chat with it. Clem works with web search and this connection's own
+permissions, and what they don't allow waits for an administrator. On an agent
+the owner can't chat with, a task runs with web search only. Tasks are text.
 
-A browser already on a trial Sunport goes on with it until it ends: the agent
+A browser already on a trial Sunport goes on with it until it ends. Someone who
+also has a Sunport of their own chooses **Use your trial's Sunport instead** on
+the page to go back to the trial. The agent
 there handles text tasks with web search only, with no files, commands or
 Sunport changes, Clem included. No new trial is offered. If the user asks to
 work with an existing Sunport outside these flows, use the separately installed
@@ -368,8 +371,9 @@ work; do not copy unrelated private content into a shared conversation.
 app access through Google is separate. The host's Disconnect control ends the
 hosted connection, not Sunport data; revoking its last OAuth grant also ends
 its independent upstream agent connection where reachable. That credential and
-its OAuth token last up to 90 days (24 hours on a Sunport not yet updated for
-it), and its owner can disconnect the agent on the Sunport sooner. Reconnecting requires fresh explicit
+its OAuth token lapse after 90 days unused (24 hours in all on a Sunport not yet
+updated for it), and a Sunport administrator can disconnect the agent there
+sooner. Reconnecting requires fresh explicit
 approval; verify the returned agent and grants again rather than promising
 permanent access or assuming previous IDs remain usable.
 
@@ -386,8 +390,8 @@ MCP-created trial. Use its browser Keep flow.
 Continue with the same conversation IDs after keeping the Sunport. Keeping
 it does not refresh the assistant's connection. If the connection expires,
 reconnect through the assistant's controls in the original browser, signed in
-to the owning account, or use **Sign in to use your own Sunport or a saved
-one** when offered. A saved trial is one of the retained connections from this
+to the owning account, or choose **Use your trial's Sunport instead** or **Sign
+in to use your own Sunport or a saved one**, whichever the page offers. A saved trial is one of the retained connections from this
 hosted flow. Confirm the same `whoami`
 identity before continuing with its original IDs. Report unavailable or expired
 access without promising recovery or extending saved access.

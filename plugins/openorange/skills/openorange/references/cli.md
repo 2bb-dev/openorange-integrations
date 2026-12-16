@@ -333,8 +333,10 @@ address the team answers. Such a report is unverified.
 
 ## A trial the user already has, and disconnecting
 
-`oo start` reuses a saved connection. Run it only when the user requests it, and
-confirm the returned Sunport with `auth status` before sending a task.
+`oo start` reuses a saved connection. Without one it asks for a new trial, which
+is no longer offered: use `oo login` instead. Run `oo start` only when the user
+requests it, and confirm the returned Sunport with `auth status` before sending
+a task.
 Until a trial is kept, its agent works with web search only: put the
 material in the task itself rather than in an uploaded file.
 
