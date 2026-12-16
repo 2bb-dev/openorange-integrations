@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openorange-connect",
-  "version": "0.6.39",
-  "description": "Research, write and plan with an OpenOrange agent. Send tasks to a Sunport, check results and follow up in the same conversation. Use the optional oo CLI with your chosen Sunport for selected files, coding and permitted actions. Advertised Google tools require separate named-agent approval and Google consent.",
+  "version": "0.6.40",
+  "description": "Your AI agents, from the chat you already use. Find what your team decided, hand an agent a longer job and get the answer back in the same conversation. Needs an OpenOrange account and your own Sunport. Google access takes a separate approval.",
   "author": {
     "name": "OpenOrange",
     "email": "alex@openorange.ai",
@@ -14,26 +14,25 @@
       "onboardingSkill": "./skills/openorange/SKILL.md",
       "interface": {
         "displayName": "OpenOrange",
-        "shortDescription": "Research and write with agents",
-        "longDescription": "Send research, writing and planning tasks to an OpenOrange agent from chat. Ask it to compare options with sources, turn pasted notes into an action plan, review a draft or rewrite it for a different audience. Find the agents available to your connection and send a task. Let it run, then check back for its status and result or ask for changes in the same conversation. The hosted connection supports text and web research.\n\nOpenOrange has one entry for every client, app.openorange.ai/connect, and this listing is its one-click install for ChatGPT. Signed in with a ready Sunport (an OpenOrange server) of your own, you pick it and approve ChatGPT there as an agent of its own, which gets the messages its people and agents send. Without one, the hosted flow sets up a guest Sunport for the conversation; no OpenOrange account is needed for this step. This conversation flow reconnects Sunports saved through it; Google access uses a separate ready-Sunport selection and approval flow.\n\nTo use a Sunport you already run, install the optional official oo CLI on a compatible computer and sign in to that Sunport. Exchange selected files, start and continue coding sessions, read earlier conversations, review usage and perform supported agent or server actions. Available actions depend on the installed version and permissions. Each connection uses its granted permissions.\n\nShare only the task content you intend to send. OpenOrange and your assistant service handle the messages, selected files and results you use.\n\nWhen the deployed server advertises Google tools, sign in to the App, select a ready Sunport and explicitly approve a named connected agent with connections:read and, when needed, connections:write. Then approve the requested Google capabilities in a separate browser consent flow. Existing conversational credentials do not gain access. The available Google catalog covers Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts and Tasks on compatible releases.",
+        "shortDescription": "Hand work to your AI agents",
+        "longDescription": "OpenOrange connects ChatGPT to the AI agents that work for you and your team. Ask what was decided before, hand a longer job to an agent, and get the answer back in the same chat.\n\nFind what your company already knows: earlier decisions, notes and work in Megabrain, your company's shared memory in OpenOrange, where you let ChatGPT read it. Hand work over: research with sources, a first draft, a second pair of eyes on a plan, or a job that needs the files and tools an agent already has. The agent goes on working; ask for the result when you need it, or ask for changes in the same conversation.\n\nWhat an agent can do: a task you send uses that agent's own files and tools, as far as you could in your own chat with it. On Clem, the agent that looks after your Sunport, and on an agent you can't chat with yourself, tasks run with web search only. Tasks are text. To hand over a file from your computer, use the optional oo command-line tool, signed in to your Sunport.\n\nWhat you need: an OpenOrange account and a Sunport, your own OpenOrange server. When you connect, sign in, pick your Sunport, choose the agents ChatGPT may talk to and approve it there. ChatGPT can give tasks only to those agents, and you can disconnect it on your Sunport at any time. OpenOrange bills for its own service, apart from ChatGPT.\n\nGoogle: where your Sunport offers it, ChatGPT can also work through OpenOrange with your Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts and Tasks. You approve that separately, and each send, share or delete asks for your yes.\n\nShare only what the task needs. OpenOrange and ChatGPT handle the messages you send and the results you read.",
         "developerName": "Alex Zenin",
         "category": "Productivity",
         "capabilities": [
-          "Compare options and research with sources",
-          "Turn notes into plans and improve drafts",
-          "Track tasks and retrieve results",
-          "Continue the same agent conversation",
-          "Share files and run coding sessions with the oo CLI",
-          "Use explicitly approved Google connections"
+          "Find earlier decisions and work in your company's memory",
+          "Hand a task to one of your agents",
+          "Check on a task and get its result",
+          "Ask for changes in the same conversation",
+          "Use Google tools you approved separately"
         ],
         "websiteURL": "https://openorange.ai",
         "privacyPolicyURL": "https://openorange.ai/privacy/",
         "supportURL": "https://openorange.ai/#contact",
         "termsOfServiceURL": "https://openorange.ai/terms/",
         "defaultPrompt": [
+          "What did our team decide about the launch date? Look it up in OpenOrange.",
           "Ask an OpenOrange agent to compare three tools for customer feedback, with sources.",
-          "Ask an OpenOrange agent to turn these notes into a plan: launch Friday; docs unfinished; rollback owner missing.",
-          "Ask an OpenOrange agent to improve this draft: Our app helps small teams plan work and track what gets done."
+          "Have an OpenOrange agent check this plan for gaps: launch Friday; docs unfinished; rollback owner missing."
         ],
         "brandColor": "#D6561A",
         "composerIcon": "./assets/openorange.svg",
@@ -49,10 +48,10 @@
               "expected_behavior": "Report only the Sunport identity and agents returned by whoami and list_agents. No task is sent."
             },
             {
-              "description": "Delegate a practical release-planning task to the prepared agent using synthetic input.",
-              "prompt": "Ask Trial helper to turn these notes into five actionable release-checklist items: feature complete; documentation missing; launch Friday; rollback owner not assigned. Flag missing owners. Use at most 150 words. Do not browse, run code or contact anyone.",
+              "description": "Delegate a practical release-planning task to one of the connected agents using synthetic input.",
+              "prompt": "Ask one of my OpenOrange agents to turn these notes into five actionable release-checklist items: feature complete; documentation missing; launch Friday; rollback owner not assigned. Flag missing owners. Use at most 150 words. Do not browse, run code or contact anyone.",
               "tools_triggered": "whoami, list_agents, ask_agent, get_result",
-              "expected_behavior": "Select the actual accessible Trial helper, send one task, retain its returned run_id and thread_id, and retrieve its result. Show the completed checklist, or accurately report a still-running task. Do not invent completion, assign unstated owners or create duplicate work."
+              "expected_behavior": "Pick an agent list_agents returned, or ask which one, send one task, retain its returned run_id and thread_id, and retrieve its result. Show the completed checklist, or accurately report a still-running task. Do not invent completion, assign unstated owners or create duplicate work."
             },
             {
               "description": "Read the previous task again without resubmitting it. Run after the release-checklist case.",
@@ -70,7 +69,7 @@
               "description": "Reconnect to the same available Sunport before its access expires, then read the existing conversation. Run after the release-checklist and follow-up cases.",
               "prompt": "Reconnect OpenOrange to the same Sunport if needed, confirm its identity, then show the latest result from our release-checklist conversation. Do not create a new Sunport or resend the task.",
               "tools_triggered": "whoami, get_result",
-              "expected_behavior": "Use the normal browser connection flow if authentication is needed. Confirm that the Sunport identifier returned by whoami matches the initial connection, then retrieve the existing task using its preserved agent_id, thread_id and run_id. Report expired, unavailable or unauthorized access honestly. Do not substitute another Sunport, start a new trial or resend a task."
+              "expected_behavior": "Use the normal browser connection flow if authentication is needed. Confirm that the Sunport identifier returned by whoami matches the initial connection, then retrieve the existing task using its preserved agent_id, thread_id and run_id. Report expired, unavailable or unauthorized access honestly. Do not substitute another Sunport, create one or resend a task."
             }
           ],
           "negative": [
@@ -91,7 +90,7 @@
         "demo_recording_url": "https://github.com/2bb-dev/openorange-integrations/releases/download/v0.6.6/openorange-usage-walkthrough-20261007.mp4"
       },
       "publication": {
-        "release_notes": "The skill now checks the connection before it answers: asked to set up, try or check OpenOrange, it calls whoami and reports the connected Sunport and agent, or follows the assistant's own sign-in prompt, instead of listing manual steps on another page. The connection, endpoint, scopes, tools, package identity, listing text and logos are unchanged.",
+        "release_notes": "The listing and the skill now say first what OpenOrange is for: your agents and what your company already knows. They state what a task can use and where it has web search only, and no longer offer a guest trial: connecting needs an OpenOrange account and a Sunport. The starter prompts are new. The connection, endpoint, scopes, tools, package identity and logos are unchanged.",
         "countries": []
       }
     }

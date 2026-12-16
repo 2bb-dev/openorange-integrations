@@ -3,29 +3,28 @@
 OpenOrange has one entry for every client, https://app.openorange.ai/connect.
 For an assistant such as ChatGPT or Claude, it is this hosted connection.
 
-The conversation-only hosted flow starts a trial Sunport (an OpenOrange
-server) through the assistant's normal connection controls and browser consent.
-No OpenOrange account is needed to try it. Discovery alone does not start a
-trial; the browser Connect action controls consent and allocation, subject to
-availability. On a trial, the agent handles text tasks with web search only:
-no files, commands or Sunport changes, Clem included.
+A person signs in to OpenOrange and picks their own Sunport (an OpenOrange
+server), for any assistant, then approves the assistant on that Sunport as a
+named connected agent of its own, named as the assistant calls itself
+("ChatGPT", "Claude"). They choose there which agents it may talk to. Without a
+Sunport, the same page takes them to create one. That connection lasts up to 90
+days, or 24 hours on a Sunport not yet updated for it, and gets messages
+(below). The Google flow below uses the same named-agent approval.
 
-A person signed in to OpenOrange with a ready Sunport of their own is offered
-it first, for any assistant: they pick it, then approve the assistant on that
-Sunport as a named connected agent of its own, named as the assistant calls
-itself ("ChatGPT", "Claude"). That connection lasts up to 90 days, or 24 hours
-on a Sunport not yet updated for it, and gets messages (below). **Use a trial
-or a saved trial instead** keeps the trial flow, which can also resume an
-available saved Sunport retained through it. The Google flow below uses the
-same named-agent approval. If the user asks to
-work with an existing Sunport outside these flows, do not start a trial instead:
-use the separately installed and signed-in CLI, or send them to
-https://app.openorange.ai/connect. Selected files and other Sunport actions use
-the CLI.
+A task you send uses the agent's own files and tools, as far as its owner could
+in their own chat with it. On Clem, and on an agent the owner can't chat with,
+it runs with web search only. Tasks are text.
+
+A browser already on a trial Sunport goes on with it until it ends: the agent
+there handles text tasks with web search only, with no files, commands or
+Sunport changes, Clem included. No new trial is offered. If the user asks to
+work with an existing Sunport outside these flows, use the separately installed
+and signed-in CLI, or send them to https://app.openorange.ai/connect. Selected
+files and other Sunport actions use the CLI.
 
 | Tool | Purpose |
 | --- | --- |
-| `whoami` | Check the connected Sunport and access expiry; get the optional Keep link |
+| `whoami` | Check the connected Sunport and access expiry; on a trial, get the Keep link |
 | `list_agents` | Find the agents available to this connection |
 | `agent_directory` | Everyone in the connected Sunport this connection may see, by name, kind and status |
 | `ask_agent` | Send a task or a follow-up in an existing conversation |
@@ -288,7 +287,7 @@ below and the user requests Google work. An older deployment or an existing
 conversation-only connection may expose only the conversation tools.
 Installing or updating the plugin does not enable Google access or widen that
 connection. Follow the host's normal authorization flow for the required scopes;
-do not switch identities or allocate a trial to bypass a missing permission.
+do not switch identities to bypass a missing permission.
 
 | Tool | Purpose |
 | --- | --- |
@@ -312,7 +311,7 @@ it also performs reads; its credential still cannot perform writes.
    may access. In the separate Sunport browser approval, they check the code
    and approve the assistant, under its own name, as a named connected agent
    with the requested permissions. Conversation access, if requested too, names
-   the ordinary agents it may reach. No guest trial is created for this flow.
+   the ordinary agents it may reach.
 2. Check `whoami`: verify the chosen Sunport, `principal_kind: connected_agent`,
    `agent_id`, `scopes` and expiry. This is a separate identity from an existing
    conversational or CLI connection. Do not reuse that connection's task IDs
@@ -391,8 +390,7 @@ to the owning account, or use **Sign in to use your own Sunport or a saved
 one** when offered. A saved trial is one of the retained connections from this
 hosted flow. Confirm the same `whoami`
 identity before continuing with its original IDs. Report unavailable or expired
-access without promising recovery, creating a replacement trial or extending
-saved access. Start another trial only when the user requests that new flow.
+access without promising recovery or extending saved access.
 
 Use the assistant's Disconnect control when requested. Disconnecting does not
 delete Sunport data. Never request passwords or sign-in codes in tool input

@@ -1,13 +1,25 @@
 # OpenOrange
 
-Research and write with agents.
+Your AI agents, from the chat you already use.
 
-Send research, writing and planning tasks to an OpenOrange agent from chat.
-Compare options with sources, turn pasted notes into an action plan, review a
-draft or rewrite it for a different audience. Find the agents available to your
-connection and send a task. Let it run, then check back for its status and result
-or ask for changes in the same conversation. The conversation flow supports text and web research. Compatible hosted
-deployments also offer Google Workspace tools after separate explicit approval.
+Ask what your team decided, hand a longer job to an agent, and get the answer
+back in the same chat.
+
+- **Find what your company already knows.** Earlier decisions, notes and work
+  in Megabrain, your company's shared memory in OpenOrange, where you let your
+  assistant read it.
+- **Hand work over.** Research with sources, a first draft, a second pair of
+  eyes on a plan, or a job that needs the files and tools an agent already has.
+- **Pick it up later.** The agent goes on working. Ask for the result when you
+  need it, or ask for changes in the same conversation.
+
+## What an agent can do for you
+
+A task you send uses that agent's own files and tools, as far as you could in
+your own chat with it. On Clem, the agent that looks after your Sunport, and on
+an agent you can't chat with yourself, tasks run with web search only. Your
+assistant can give tasks only to the agents you choose when you connect it.
+Tasks are text; to hand over a file from your computer, use the `oo` CLI.
 
 ## Get connected
 
@@ -15,21 +27,20 @@ OpenOrange has one entry for every client: https://app.openorange.ai/connect.
 This package is its one-click install for your assistant: the same hosted
 connection, with these usage guides.
 
-Signed in to OpenOrange with a ready Sunport (an OpenOrange server) of your
-own, you pick it and approve the assistant there as an agent of its own. For
-conversation access without one, connect OpenOrange in your assistant to start
-a trial Sunport. No OpenOrange account is needed to try it; the browser flow
-handles consent and trial availability. To keep it and its conversations, open
-the optional Keep link returned by `whoami` in the original browser, sign in and
-choose **Keep this Sunport**. The link alone does not keep the trial, and keeping
-it does not make connection or saved access permanent.
+You need an OpenOrange account and a Sunport, your own OpenOrange server. Sign
+in, pick your Sunport, choose the agents your assistant may talk to and approve
+it there. Without a Sunport, the same page takes you to create one. You can
+disconnect the assistant on your Sunport at any time. OpenOrange bills for its
+own service, apart from your assistant's.
 
-The conversation flow reconnects available saved Sunports retained through it;
-Google access uses the separate ready-Sunport selection and approval below.
+If you already use a trial Sunport, it keeps working until it ends. To keep it
+and its conversations, open the Keep link returned by `whoami` in the original
+browser, sign in and choose **Keep this Sunport**. Keeping it does not make
+connection or saved access permanent.
 
 | Hosted tool | What it does |
 | --- | --- |
-| `whoami` | Check the connected Sunport and access expiry; get the optional Keep link |
+| `whoami` | Check the connected Sunport and access expiry |
 | `list_agents` | Find the agents available to this connection |
 | `ask_agent` | Send a text task or follow up in the same agent conversation |
 | `get_result` | Check an accepted task's status and read its result |
@@ -45,8 +56,7 @@ When the deployed server advertises Google tools, sign in to the App, select a
 ready Sunport and approve a named connected agent in that Sunport's browser
 flow. Approve `connections:read` and, when needed, `connections:write`; then
 separately approve the intended Google capabilities and Google consent.
-Existing conversation credentials do not gain Google access, and a trial is
-not created for this flow.
+Existing conversation credentials do not gain Google access.
 
 The eight tools list grants, request and follow consent, discover the operation
 catalog, perform an authorized action, disconnect a grant, search Gmail and
@@ -78,11 +88,11 @@ can target different Sunports. OpenOrange service billing is separate.
 
 ## Try it
 
+> What did our team decide about the launch date? Look it up in OpenOrange.
+
 > Ask an OpenOrange agent to compare three tools for customer feedback, with sources.
 
-> Ask an OpenOrange agent to turn these notes into a plan: launch Friday; docs unfinished; rollback owner missing.
-
-> Ask an OpenOrange agent to improve this draft: Our app helps small teams plan work and track what gets done.
+> Have an OpenOrange agent check this plan for gaps: launch Friday; docs unfinished; rollback owner missing.
 
 The assistant uses the agent you select and reports the actual result or
 current task status. Return to that conversation to check an accepted task or
