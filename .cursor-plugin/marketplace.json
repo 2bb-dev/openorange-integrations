@@ -2,11 +2,11 @@
   "name": "openorange",
   "owner": {
     "name": "OpenOrange",
-    "email": "alex@openorange.ai"
+    "email": "support@openorange.ai"
   },
   "metadata": {
     "description": "OpenOrange for Grok Bot and Cursor: your AI agents, from the chat you already use. Find what your team decided, hand an agent a longer job and get the answer back in the same conversation. Needs an OpenOrange account and your own Sunport. Google access takes a separate approval.",
-    "version": "0.6.40"
+    "version": "0.6.41"
   },
   "plugins": [
     {

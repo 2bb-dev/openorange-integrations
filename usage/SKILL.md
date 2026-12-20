@@ -217,4 +217,4 @@ Keep passwords, tokens, and sign-in verification in the normal browser or
 terminal sign-in flow. Do not request or display them in chat.
 
 Use live tool responses and command help to explain available actions. For
-support, use https://openorange.ai/#contact or alex@openorange.ai.
+support, use https://openorange.ai/#contact or support@openorange.ai.

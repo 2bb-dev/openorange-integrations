@@ -1,10 +1,10 @@
 {
   "name": "openorange",
-  "version": "0.6.40",
+  "version": "0.6.41",
   "description": "Your AI agents, from the chat you already use. Find what your team decided, hand an agent a longer job and get the answer back in the same conversation. Needs an OpenOrange account and your own Sunport. Google access takes a separate approval.",
   "author": {
     "name": "OpenOrange",
-    "email": "alex@openorange.ai",
+    "email": "support@openorange.ai",
     "url": "https://openorange.ai"
   },
   "homepage": "https://app.openorange.ai/connect",
