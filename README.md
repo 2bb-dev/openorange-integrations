@@ -273,6 +273,6 @@ The icons:
 
 Share only the messages and files needed for your task. OpenOrange and your
 assistant service handle the content you send and the results you retrieve.
-See the linked privacy policy for data handling. Questions: alex@openorange.ai.
+See the linked privacy policy for data handling. Questions: support@openorange.ai.
 
 Copyright © 2026 OpenOrange. Proprietary; see [LICENSE](LICENSE).

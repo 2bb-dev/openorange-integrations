@@ -29,7 +29,9 @@ CLIENTS = {"grok-bot": {"cursor": "3.13.0", "grokbot": "0.49.0", "sand": "0.49.0
 # Cursor's format also loads rules, skills and variables named in a manifest, so the package declares these fields only.
 CURSOR_MANIFEST = {"name", "displayName", "version", "minClientVersions", "description", "author", "homepage", "repository",
                    "license", "keywords", "category", "logo", "mcpServers"}
-CURSOR_OWNER = {"name": "OpenOrange", "email": "alex@openorange.ai"}
+# Where people write to OpenOrange about these packages: the support team's address, never a person's own inbox.
+SUPPORT_EMAIL = "support@openorange.ai"
+CURSOR_OWNER = {"name": "OpenOrange", "email": SUPPORT_EMAIL}
 SHARED = {
     "README.md": "usage/README.md",
     "LICENSE": "LICENSE",
@@ -143,7 +145,7 @@ def check(root):
         if not re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]):
             raise ValueError("Version must be semantic")
         versions.add(manifest["version"])
-        if manifest["author"]["name"] != "OpenOrange" or manifest["author"]["email"] != "alex@openorange.ai":
+        if manifest["author"]["name"] != "OpenOrange" or manifest["author"]["email"] != SUPPORT_EMAIL:
             raise ValueError("Unexpected publisher")
         components = {key: manifest[key] for key in ("hooks", "commands", "agents", "apps", "mcpServers") if key in manifest}
         if components != ({"mcpServers": f"./{mcp_name}"} if host in CLIENTS else {}):

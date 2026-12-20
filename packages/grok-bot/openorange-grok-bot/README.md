@@ -115,5 +115,5 @@ handle the messages, selected files, and results you use.
 [OpenOrange](https://openorange.ai) · [Privacy](https://openorange.ai/privacy/) ·
 [Terms](https://openorange.ai/terms/) · [Support](https://openorange.ai/#contact)
 
-Questions: alex@openorange.ai. Copyright © 2026 OpenOrange. Proprietary;
+Questions: support@openorange.ai. Copyright © 2026 OpenOrange. Proprietary;
 see [LICENSE](LICENSE).
