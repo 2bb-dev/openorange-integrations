@@ -144,7 +144,7 @@ oo --sunport SUNPORT_URL connections catalog
 oo --sunport SUNPORT_URL connections catalog --service docs
 oo --sunport SUNPORT_URL connections catalog --operation docs.documents.get
 oo --sunport SUNPORT_URL connections list
-oo --sunport SUNPORT_URL connections google --capability docs.read
+oo --sunport SUNPORT_URL connections google --capability drive.file
 oo --sunport SUNPORT_URL connections status REQUEST_ID
 oo --sunport SUNPORT_URL connections do CONNECTION_ID docs.documents.get --param documentId=DOCUMENT_ID
 ```
@@ -158,8 +158,8 @@ remain separate, so their visible grants need not be identical.
 The catalog covers Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts and
 Tasks on compatible releases. Name each capability you need: none is requested
 by default. Each says whether this Sunport may request it (`available`); one it
-doesn't offer, such as reading Gmail or the whole Drive while those are
-temporarily unavailable, answers `google_capability_unavailable`, and its
+doesn't offer, such as reading Gmail or the whole Drive without your
+organization's own Google app, answers `google_capability_unavailable`, and its
 `instead` says what to do, such as asking the person to paste the email or
 using Drive files they choose (`drive.file`). These are limits: never work
 around them. Where a Sunport administrator set their organization's own Google
@@ -237,12 +237,18 @@ skill into the agent tools on this computer; run it only when the user asks.
   person links their own number with `profile link-code imessage --agent
   AGENT_ID`, which gives a code and the number to text it to; from then on,
   texting that number reaches that agent. Clem takes iMessage too, once an
-  administrator connects it (`clem bots connect imessage`). iMessage is direct
-  messages only.
+  administrator connects it (`clem bots connect imessage`). An OpenClaw agent
+  also answers in iMessage group chats, when someone who may text it names it
+  there. Its Groups switch must be on (`agents channels groups AGENT_ID imessage
+  on`), and an administrator approves each group (`agents channels
+  imessage-groups`). People add an agent's own number to the group; for an agent
+  on the shared number, an administrator gets a code to text there (`agents
+  imessage group-code AGENT_ID`). A Hermes agent takes direct messages only.
 - `chat group create --title TITLE` starts a conversation of several people
-  and one agent. Its owner adds people and the agent (`chat group add`) and
-  chooses whether the agent answers every message or only when mentioned
-  (`chat group answers`). An agent connected from elsewhere can't join one.
+  and agents. Its owner adds people and agents (`chat group add`). The first
+  agent added answers messages that mention no one, unless the owner has agents
+  answer only when mentioned (`chat group answers`). An agent connected from
+  elsewhere can't join one.
 - `secrets set NAME --agent AGENT_ID` gives an agent an API key or credential
   file. The user enters the value in their own terminal or the dashboard, never
   in chat.

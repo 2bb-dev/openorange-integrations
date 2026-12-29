@@ -81,7 +81,7 @@ acting on their requests.
 
 Read an accepted task with `get_result` rather than sending it again. A follow-up
 uses the same conversation and creates a new task to check. Tasks are text. Files
-from your computer, Code and Sunport administration use the CLI; Google operations use the separate tools below.
+from your computer, coding sessions and Sunport administration use the CLI; Google operations use the separate tools below.
 
 ## Google Workspace
 
@@ -93,9 +93,10 @@ Existing conversation credentials do not gain Google access.
 
 The eight tools list grants, request and follow consent, discover the operation
 catalog, perform an authorized action, disconnect a grant, search Gmail and
-read a message where reading Gmail is offered. They cover Gmail, Calendar,
-Drive, Docs, Sheets, Slides, Contacts and Tasks on compatible releases; the
-catalog says which capabilities the Sunport offers. Follow [the MCP guide](usage/references/mcp.md)
+read a message where reading Gmail is offered. With your organization's own
+Google app they cover Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts
+and Tasks; OpenOrange's Google app offers Gmail labels and the Drive files you
+choose. The catalog says which capabilities the Sunport offers. Follow [the MCP guide](usage/references/mcp.md)
 for the exact tool names, identity checks, confirmation, expiry and revocation.
 An older server may advertise only the conversation tools; updating this
 package does not deploy or enable the service. Discovery and granted scopes
@@ -151,17 +152,16 @@ In Claude Code, add this marketplace and install OpenOrange:
 ```
 
 Approve the OpenOrange connection when prompted. CLI actions additionally need
-the installed `oo` client. Availability in the public Claude directory depends
-on Anthropic approval.
+the installed `oo` client. OpenOrange is also in
+[Claude's directory](https://claude.ai/directory/openorange).
 
 ## OpenAI
 
 The OpenAI package is in [`packages/openai/openorange-connect`](packages/openai/openorange-connect).
 It is OpenOrange's single OpenAI entry; the older `openorange-mcp` and CLI-only
-`openorange` packages in [2bb-dev/openorange-dot-plugin](https://github.com/2bb-dev/openorange-dot-plugin)
-are retired in its favor. Use its packaged release where your OpenAI client
-supports plugin installation. Availability in the public directory depends on
-OpenAI approval.
+`openorange` packages are retired in its favor. Use its packaged release where
+your OpenAI client supports plugin installation. OpenOrange is also in
+[ChatGPT's plugins](https://chatgpt.com/plugins/plugin_asdk_app_6ac5c7da79408191845f0142ce3431c7).
 
 ## Grok Bot
 
@@ -180,9 +180,8 @@ agent that needs them uses a custom connector.
 Without a team marketplace, add the connection yourself where **Connect apps**
 offers **Add a custom connector**. Grok Bot shows that choice only on some
 accounts so far. A custom connector adds the connection without this package's
-skill and guides, and its form can't limit the scopes, so Grok Bot asks for
-every scope, `connections:read` and `connections:write` included. Those need an
-OpenOrange account: sign in and choose your own Sunport.
+skill and guides. It needs an OpenOrange account: sign in and choose your own
+Sunport.
 
 1. In Grok Bot, open **Connect apps** and choose **Add a custom connector**.
 2. Name it `OpenOrange`, keep **Remote HTTPS**, and enter the server URL
