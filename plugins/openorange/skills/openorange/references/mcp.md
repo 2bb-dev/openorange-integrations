@@ -327,8 +327,8 @@ it also performs reads; its credential still cannot perform writes.
    assume the last connected account belongs to this person.
 4. If the needed grant is absent, call `connect_google` naming each requested
    capability in `capabilities`: none is requested by default. One the Sunport
-   doesn't offer, such as reading Gmail or the whole Drive while those are
-   temporarily unavailable, answers `google_capability_unavailable` with what
+   doesn't offer, such as reading Gmail or the whole Drive without the
+   organization's own Google app, answers `google_capability_unavailable` with what
    to do instead, such as asking the person to paste the email or using Drive
    files they choose (`drive.file`); never work around it. `gmail_search` and
    `gmail_read` need reading Gmail and answer the same way. Show the returned

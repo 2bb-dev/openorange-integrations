@@ -158,8 +158,8 @@ remain separate, so their visible grants need not be identical.
 The catalog covers Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts and
 Tasks on compatible releases. Name each capability you need: none is requested
 by default. Each says whether this Sunport may request it (`available`); one it
-doesn't offer, such as reading Gmail or the whole Drive while those are
-temporarily unavailable, answers `google_capability_unavailable`, and its
+doesn't offer, such as reading Gmail or the whole Drive without your
+organization's own Google app, answers `google_capability_unavailable`, and its
 `instead` says what to do, such as asking the person to paste the email or
 using Drive files they choose (`drive.file`). These are limits: never work
 around them. Where a Sunport administrator set their organization's own Google
@@ -237,12 +237,15 @@ skill into the agent tools on this computer; run it only when the user asks.
   person links their own number with `profile link-code imessage --agent
   AGENT_ID`, which gives a code and the number to text it to; from then on,
   texting that number reaches that agent. Clem takes iMessage too, once an
-  administrator connects it (`clem bots connect imessage`). iMessage is direct
-  messages only.
+  administrator connects it (`clem bots connect imessage`). On that shared
+  number, iMessage is direct messages only. An OpenClaw agent with a number of
+  its own also answers in the group chats an administrator approved
+  (`agents channels imessage-groups`).
 - `chat group create --title TITLE` starts a conversation of several people
-  and one agent. Its owner adds people and the agent (`chat group add`) and
-  chooses whether the agent answers every message or only when mentioned
-  (`chat group answers`). An agent connected from elsewhere can't join one.
+  and agents. Its owner adds people and agents (`chat group add`). The first
+  agent added answers messages that mention no one, unless the owner has agents
+  answer only when mentioned (`chat group answers`). An agent connected from
+  elsewhere can't join one.
 - `secrets set NAME --agent AGENT_ID` gives an agent an API key or credential
   file. The user enters the value in their own terminal or the dashboard, never
   in chat.
