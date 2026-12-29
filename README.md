@@ -152,17 +152,16 @@ In Claude Code, add this marketplace and install OpenOrange:
 ```
 
 Approve the OpenOrange connection when prompted. CLI actions additionally need
-the installed `oo` client. Availability in the public Claude directory depends
-on Anthropic approval.
+the installed `oo` client. OpenOrange is also in
+[Claude's directory](https://claude.ai/directory/openorange).
 
 ## OpenAI
 
 The OpenAI package is in [`packages/openai/openorange-connect`](packages/openai/openorange-connect).
 It is OpenOrange's single OpenAI entry; the older `openorange-mcp` and CLI-only
-`openorange` packages in [2bb-dev/openorange-dot-plugin](https://github.com/2bb-dev/openorange-dot-plugin)
-are retired in its favor. Use its packaged release where your OpenAI client
-supports plugin installation. Availability in the public directory depends on
-OpenAI approval.
+`openorange` packages are retired in its favor. Use its packaged release where
+your OpenAI client supports plugin installation. OpenOrange is also in
+[ChatGPT's plugins](https://chatgpt.com/plugins/plugin_asdk_app_6ac5c7da79408191845f0142ce3431c7).
 
 ## Grok Bot
 
@@ -181,9 +180,8 @@ agent that needs them uses a custom connector.
 Without a team marketplace, add the connection yourself where **Connect apps**
 offers **Add a custom connector**. Grok Bot shows that choice only on some
 accounts so far. A custom connector adds the connection without this package's
-skill and guides, and its form can't limit the scopes, so Grok Bot asks for
-every scope, `connections:read` and `connections:write` included. Those need an
-OpenOrange account: sign in and choose your own Sunport.
+skill and guides. It needs an OpenOrange account: sign in and choose your own
+Sunport.
 
 1. In Grok Bot, open **Connect apps** and choose **Add a custom connector**.
 2. Name it `OpenOrange`, keep **Remote HTTPS**, and enter the server URL

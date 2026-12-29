@@ -144,7 +144,7 @@ oo --sunport SUNPORT_URL connections catalog
 oo --sunport SUNPORT_URL connections catalog --service docs
 oo --sunport SUNPORT_URL connections catalog --operation docs.documents.get
 oo --sunport SUNPORT_URL connections list
-oo --sunport SUNPORT_URL connections google --capability docs.read
+oo --sunport SUNPORT_URL connections google --capability drive.file
 oo --sunport SUNPORT_URL connections status REQUEST_ID
 oo --sunport SUNPORT_URL connections do CONNECTION_ID docs.documents.get --param documentId=DOCUMENT_ID
 ```
@@ -237,10 +237,13 @@ skill into the agent tools on this computer; run it only when the user asks.
   person links their own number with `profile link-code imessage --agent
   AGENT_ID`, which gives a code and the number to text it to; from then on,
   texting that number reaches that agent. Clem takes iMessage too, once an
-  administrator connects it (`clem bots connect imessage`). On that shared
-  number, iMessage is direct messages only. An OpenClaw agent with a number of
-  its own also answers in the group chats an administrator approved
-  (`agents channels imessage-groups`).
+  administrator connects it (`clem bots connect imessage`). An OpenClaw agent
+  also answers in iMessage group chats, when someone who may text it names it
+  there. Its Groups switch must be on (`agents channels groups AGENT_ID imessage
+  on`), and an administrator approves each group (`agents channels
+  imessage-groups`). People add an agent's own number to the group; for an agent
+  on the shared number, an administrator gets a code to text there (`agents
+  imessage group-code AGENT_ID`). A Hermes agent takes direct messages only.
 - `chat group create --title TITLE` starts a conversation of several people
   and agents. Its owner adds people and agents (`chat group add`). The first
   agent added answers messages that mention no one, unless the owner has agents

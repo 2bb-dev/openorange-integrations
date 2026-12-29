@@ -62,9 +62,10 @@ Existing conversation credentials do not gain Google access.
 
 The eight tools list grants, request and follow consent, discover the operation
 catalog, perform an authorized action, disconnect a grant, search Gmail and
-read a message where reading Gmail is offered. They cover Gmail, Calendar,
-Drive, Docs, Sheets, Slides, Contacts and Tasks on compatible releases; the
-catalog says which capabilities the Sunport offers. Follow [the MCP guide](skills/openorange/references/mcp.md)
+read a message where reading Gmail is offered. With your organization's own
+Google app they cover Gmail, Calendar, Drive, Docs, Sheets, Slides, Contacts
+and Tasks; OpenOrange's Google app offers Gmail labels and the Drive files you
+choose. The catalog says which capabilities the Sunport offers. Follow [the MCP guide](skills/openorange/references/mcp.md)
 for the exact tool names, identity checks, the owner's approval of each send,
 share or delete, expiry and revocation.
 An older server may advertise only the conversation tools; updating this
