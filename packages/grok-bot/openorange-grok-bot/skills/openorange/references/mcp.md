@@ -312,7 +312,7 @@ use the 1Password they already connected. Never ask for the token in chat.
 `check_approval` with the returned approval id says once they answered. You may
 set only keys of agents whose keys they manage, and a secret of the same name is
 replaced. On a Sunport too old for these tools, the person connects their
-1Password in Connections and sets keys from it on the agent's
+1Password in Settings › Connections and sets keys from it on the agent's
 Secrets page themselves.
 
 ## Google Workspace with a named connected agent
