@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Once a day: the packages against what OpenOrange serves by then (live-tools, and the guide in release).
+  schedule:
+    - cron: "23 5 * * *"
 permissions:
   contents: read
 jobs:
@@ -53,7 +56,9 @@ jobs:
           python-version: '3.14.7'
       - run: python scripts/live_tools.py
   # A version merged to main is a release: once its checks pass, main's package version gets its GitHub release, with the
-  # packages and their checksums. A version that has one stays as it is, so another push or a rerun changes nothing.
+  # packages and their checksums. A version that has one stays as it is, so another push or a rerun changes nothing; packages
+  # that differ from their version's release fail, since they need a version of their own.
+  # Daily, and when run by hand, it first takes the agent guide OpenOrange serves: a changed one becomes the next version.
   release:
     name: Release a new version
     if: github.ref == 'refs/heads/main'
@@ -71,6 +76,20 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: '3.14.7'
+      - name: Take the agent guide OpenOrange serves
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/live_guide.py
+          git diff --quiet && exit 0
+          python -m unittest discover -s tests
+          version=$(jq -er .version plugins/openorange/.claude-plugin/plugin.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "docs(usage): the agent guide as OpenOrange serves it; $version"
+          gh auth setup-git
+          git push origin HEAD:main
       - run: python scripts/package.py build
       - name: Release the version unless it has a release
         env:
@@ -80,7 +99,10 @@ jobs:
           version=$(jq -er .version plugins/openorange/.claude-plugin/plugin.json)
           released=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
           if grep -qxF "v$version" <<< "$released"; then
+            git fetch -q --depth=1 origin "refs/tags/v$version"
+            git diff --quiet FETCH_HEAD HEAD -- plugins packages ||
+              { echo "::error::The packages differ from release v$version: raise the version."; exit 1; }
             echo "v$version is released already."
           else
-            gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "OpenOrange integrations $version" --generate-notes
+            gh release create "v$version" dist/* --target "$(git rev-parse HEAD)" --title "OpenOrange integrations $version" --generate-notes
           fi

@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("package", ROOT / "scripts/package.py")
 package = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(package)
+spec = importlib.util.spec_from_file_location("live_guide", ROOT / "scripts/live_guide.py")
+live_guide = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(live_guide)
+NEW_RULE = "- A synthetic rule.\n"
 
 
 class PackageTests(unittest.TestCase):
@@ -78,46 +82,39 @@ class PackageTests(unittest.TestCase):
             with self.subTest(doc=relative):
                 path = self.root / relative
                 original = path.read_bytes()
-                every = f"every {json.loads((self.root / package.GUIDE).read_text())['checkEveryMinutes']} minutes"
-                path.write_text(path.read_text().replace(every, "when the person asks"))
+                path.write_text(path.read_text().replace(package.GUIDE_END, NEW_RULE + package.GUIDE_END))
                 with self.assertRaisesRegex(ValueError, "Agent guide is stale"):
                     package.check(self.root)
                 path.write_bytes(original)
 
-    def test_a_new_agent_guide_reaches_every_package_through_sync(self):
-        path = self.root / package.GUIDE
-        guide = json.loads(path.read_text())
-        guide["layer"] = "staging 0000000 (synthetic)"
-        every = f"every {guide['checkEveryMinutes']} minutes"
-        guide["stayInTouch"][2]["how"] = guide["stayInTouch"][2]["how"].replace(every, "every 10 minutes")
-        guide["markdown"] = guide["markdown"].replace(every, "every 10 minutes")
-        path.write_text(json.dumps(guide))
-        with self.assertRaisesRegex(ValueError, "Agent guide is stale"):
-            package.check(self.root)
-        package.sync(self.root)
+    def test_a_changed_live_guide_reaches_every_package_as_the_next_version(self):
+        guide = package.guide_markdown(self.root)
+        page = "# Connect to your Sunport\n\n## Claude\n\nSteps.\n\n"
+        before = (self.root / package.GUIDE).read_bytes()
+        self.assertIsNone(live_guide.update(self.root, page + guide))
+        self.assertEqual((self.root / package.GUIDE).read_bytes(), before)
+        manifests = [self.root / folder / name for folder, name, *_ in package.HOSTS.values()]
+        major, minor, patch = json.loads(manifests[0].read_text())["version"].split(".")
+        expected = f"{major}.{minor}.{int(patch) + 1}"
+        self.assertEqual(live_guide.update(self.root, page + guide + NEW_RULE), expected)
         package.check(self.root)
+        for manifest in manifests:
+            self.assertEqual(json.loads(manifest.read_text())["version"], expected)
         for host, (folder, *_) in package.HOSTS.items():
             for name in ("skills/openorange/SKILL.md", "skills/openorange/references/mcp.md"):
                 with self.subTest(host=host, name=name):
-                    text = (self.root / folder / name).read_text()
-                    self.assertIn("every 10 minutes", text)
-                    self.assertNotIn(every, text)
+                    self.assertIn(NEW_RULE + package.GUIDE_END, (self.root / folder / name).read_text())
 
-    def test_agent_guide_needs_its_layer_its_markers_and_one_text(self):
-        path = self.root / package.GUIDE
-        original = path.read_bytes()
-        changes = {
-            "Layer commit": lambda guide: guide.pop("layer"),
-            "differs from its ways": lambda guide: guide.update(markdown=guide["markdown"].replace("never add another", "add one")),
-        }
-        for message, change in changes.items():
-            with self.subTest(message=message):
-                guide = json.loads(original)
-                change(guide)
-                path.write_text(json.dumps(guide))
-                with self.assertRaisesRegex(ValueError, message):
-                    package.check(self.root)
-                path.write_bytes(original)
+    def test_a_page_that_does_not_end_with_the_guide_changes_nothing(self):
+        guide = package.guide_markdown(self.root)
+        before = (self.root / package.GUIDE).read_bytes()
+        for page in ("", "<html>Sign in</html>", guide + "\n## Another section\n", guide.replace("## What arrives", ""),
+                     guide + f"\n{package.GUIDE_END}\n"):
+            with self.subTest(page=page[-40:]), self.assertRaisesRegex(ValueError, "two sections"):
+                live_guide.update(self.root, page)
+        self.assertEqual((self.root / package.GUIDE).read_bytes(), before)
+
+    def test_agent_guide_needs_its_markers(self):
         skill = self.root / "usage/SKILL.md"
         skill.write_text(skill.read_text().replace(package.GUIDE_END, ""))
         with self.assertRaisesRegex(ValueError, "markers are missing"):

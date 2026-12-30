@@ -54,13 +54,12 @@ BUZZ_HOST = {"processes": [{"id": "oo", "program": "oo", "args": ["acp"]},
 SOURCE_FILES = {
     "README.md", "LICENSE", ".gitignore", ".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json",
     "assets/openorange.svg", "assets/openorange-icon-1024.png", "assets/openorange-logo-512.png", "usage/README.md", "usage/SKILL.md", "usage/references/mcp.md",
-    "usage/references/cli.md", "usage/agent-guide.json", "scripts/package.py", "scripts/live_tools.py", "tests/test_package.py",
+    "usage/references/cli.md", "usage/agent-guide.json", "scripts/package.py", "scripts/live_tools.py", "scripts/live_guide.py", "tests/test_package.py",
     "tests/test_buzz_plugin.mjs", "tests/acp_stub.mjs", "tests/hosted_stub.mjs", ".github/workflows/ci.yml",
 }
-# How an agent stays in touch with its Sunport comes from one source in the Layer
-# (packages/billing/src/contracts/agent-guide.ts). Its guideJson() export is vendored
-# here, with a `layer` field naming the commit it came from; sync writes its Markdown
-# into the marked block of each guide doc, and check fails when a block is stale.
+# How an agent stays in touch with its Sunport is written once, in the product, which serves it at the end of
+# https://app.openorange.ai/connect.md. scripts/live_guide.py takes it from there once a day; sync writes it into the
+# marked block of each guide doc, and check fails when a block is stale.
 GUIDE = "usage/agent-guide.json"
 GUIDE_DOCS = ("usage/SKILL.md", "usage/references/mcp.md")
 GUIDE_START = "<!-- agent-guide:start: generated from usage/agent-guide.json by scripts/package.py sync -->"
@@ -90,16 +89,7 @@ def package_files(root, host):
 
 
 def guide_markdown(root):
-    guide = json.loads(read_file(root, GUIDE))
-    if not isinstance(guide.get("layer"), str) or not guide["layer"].strip():
-        raise ValueError("Agent guide must name the Layer commit it came from")
-    markdown = guide.get("markdown")
-    lines = markdown.splitlines() if isinstance(markdown, str) else []
-    ways = [f"{index}. {way['when']}: {way['how']}" for index, way in enumerate(guide.get("stayInTouch") or [], 1)]
-    rules = [f"- {rule}" for rule in guide.get("rules") or []]
-    if not ways or not rules or any(line not in lines for line in ways + rules):
-        raise ValueError("Agent guide Markdown differs from its ways and rules")
-    return markdown
+    return json.loads(read_file(root, GUIDE))["markdown"]
 
 
 def with_guide(root, relative, markdown):

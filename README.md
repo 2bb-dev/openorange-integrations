@@ -260,11 +260,10 @@ The Claude, OpenAI and Grok Bot packages use the same [MCP guide](usage/referenc
 [CLI guide](usage/references/cli.md), with the connection format required by each
 assistant. Additional assistants can reuse these usage guides.
 
-To update the agent guide, replace `usage/agent-guide.json` with the Layer's
-`guideJson()` export (`packages/billing/src/contracts/agent-guide.ts`), set its
-`layer` field to the Layer commit it came from, and run
-`python scripts/package.py sync`. `check`, which CI runs, fails while a
-generated block differs from that file.
+The agent guide updates itself: once a day CI takes the one
+https://app.openorange.ai/connect.md serves (`scripts/live_guide.py`) and, when it
+changed, releases it as the next patch version. The same daily run fails when the
+MCP guide's tool tables differ from the tools the hosted connection lists.
 
 The icons:
 - the Claude Code and Grok Bot plugins' icon and the ChatGPT composer icon: the
