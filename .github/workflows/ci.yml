@@ -52,3 +52,35 @@ jobs:
         with:
           python-version: '3.14.7'
       - run: python scripts/live_tools.py
+  # A version merged to main is a release: once its checks pass, main's package version gets its GitHub release, with the
+  # packages and their checksums. A version that has one stays as it is, so another push or a rerun changes nothing.
+  release:
+    name: Release a new version
+    if: github.ref == 'refs/heads/main'
+    needs: [package, buzz-plugin]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.14.7'
+      - run: python scripts/package.py build
+      - name: Release the version unless it has a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(jq -er .version plugins/openorange/.claude-plugin/plugin.json)
+          released=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          if grep -qxF "v$version" <<< "$released"; then
+            echo "v$version is released already."
+          else
+            gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "OpenOrange integrations $version" --generate-notes
+          fi
