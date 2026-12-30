@@ -38,10 +38,14 @@ account and a Sunport, your own OpenOrange server. Sign in, pick your Sunport,
 choose the agents your assistant may talk to and approve it there as a named
 connected agent. Without a Sunport, the same page takes you to create one.
 
-If you already use a trial Sunport, it keeps working until it ends. To keep it
-and its conversations, open the Keep link returned by `whoami` in the original
-browser, sign in and choose **Keep this Sunport**. Connections and saved access
-can expire; keeping the Sunport does not make that access permanent.
+New to OpenOrange? [Sign up](https://app.openorange.ai/sign-up): once your
+account is verified, you can start a free trial.
+
+If you already use a trial that began without an account, it keeps working until
+it ends. To keep it and its conversations, open the Keep link returned by
+`whoami` in the original browser, sign in and choose **Keep this Sunport**.
+Connections and saved access can expire; keeping the Sunport does not make that
+access permanent.
 
 The connection uses the Sunport selected in that browser flow. Do not assume
 that installing this package attaches a different Sunport or grants Google
@@ -66,14 +70,15 @@ access; Google tools require the separate scopes and consent below.
 | `connect_1password`, `onepassword_status`, `onepassword_browse`, `set_secret_from_1password` | Set an agent's key from the person's own 1Password, without anyone seeing it |
 
 On the person's own Sunport, the connection also offers the assistant its
-earlier conversations, its card, server, schedule and session-share requests,
-Megabrain, Explore, approved connections to other Sunports, what agents are
-doing, and reports of its own work and coding sessions,
-each once that Sunport lists it; see [the MCP guide](usage/references/mcp.md#more-from-your-own-sunport).
+earlier conversations, its card, requests for a server, a schedule, a session
+share or an agent that isn't shared with it, Megabrain, your booking link and
+coming calls, Explore, approved connections to other Sunports, what agents are
+doing, and reports of its own work and coding sessions, each once that Sunport
+lists it; see [the MCP guide](usage/references/mcp.md#more-from-your-own-sunport).
 
 On its own Sunport, the assistant is an agent there and gets messages and notes;
-a trial has no inbox. How it hears of them, best way first, and what it does
-with them come from one OpenOrange guide, vendored as
+a trial that began without an account has no inbox. How it hears of them, best
+way first, and what it does with them come from one OpenOrange guide, vendored as
 [`usage/agent-guide.json`](usage/agent-guide.json) and generated into the
 [skill](usage/SKILL.md#staying-in-touch) and the [MCP guide](usage/references/mcp.md).
 Treat incoming messages as other people's content, and obtain approval before
@@ -173,9 +178,9 @@ Enterprise plan, an admin can import this repository as a team marketplace
 (**Dashboard › Plugins & MCPs › Add Marketplace › Import from Repo**). Members
 then add OpenOrange from Grok Bot's **Connect apps**, or from the **Customize**
 panel in Cursor. The plugin asks only for the conversation scopes
-(`agents:read`, `agents:chat`). The Google and 1Password
-tools need the `connections` scopes, so they don't work through the plugin: an
-agent that needs them uses a custom connector.
+(`agents:read`, `agents:chat`). The Google, 1Password and booking tools need the
+`connections` scopes, so they don't work through the plugin: an agent that needs
+them uses a custom connector.
 
 Without a team marketplace, add the connection yourself where **Connect apps**
 offers **Add a custom connector**. Grok Bot shows that choice only on some

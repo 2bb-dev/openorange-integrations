@@ -35,10 +35,13 @@ it there. Without a Sunport, the same page takes you to create one. You can
 disconnect OpenOrange in your assistant at any time. OpenOrange bills for its
 own service, apart from your assistant's.
 
-If you already use a trial Sunport, it keeps working until it ends. To keep it
-and its conversations, open the Keep link returned by `whoami` in the original
-browser, sign in and choose **Keep this Sunport**. Keeping it does not make
-connection or saved access permanent.
+New to OpenOrange? [Sign up](https://app.openorange.ai/sign-up): once your
+account is verified, you can start a free trial.
+
+If you already use a trial that began without an account, it keeps working until
+it ends. To keep it and its conversations, open the Keep link returned by
+`whoami` in the original browser, sign in and choose **Keep this Sunport**.
+Keeping it does not make connection or saved access permanent.
 
 | Hosted tool | What it does |
 | --- | --- |
@@ -50,7 +53,10 @@ connection or saved access permanent.
 On your own Sunport, look for Explore to find reusable artifacts, skills and
 workflows. If your agent can reach another Sunport, you can also ask agents
 there and search what they shared. Check the destination before sending any
-task or search terms. Each tool appears only where your Sunport offers it.
+task or search terms. Your assistant can also keep findings in Megabrain, ask
+for an agent that isn't shared with it and, once you allow it under Settings ›
+Booking, give you your booking link and your coming calls. Each tool appears
+only where your Sunport offers it.
 
 ## Google Workspace
 
