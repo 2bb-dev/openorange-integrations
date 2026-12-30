@@ -172,7 +172,7 @@ the connection owner's yes for each one. Signed in as that person with their
 own unrestricted login, `--yes` once they confirm the action is their yes. Signed in as an agent, `--yes` doesn't
 stand in for it: the first `do` answers `google_approval_required` with the
 approval's link. Give the person that link; they approve exactly that action in
-Settings › Approvals, or by replying to Clem's card. Once they say they did,
+Approvals, or by replying to Clem's card. Once they say they did,
 run the same command with the same parameters, within 30 minutes of their yes:
 it runs once. While one ask waits, another on that connection answers
 `approval_waiting`; after `google_approval_denied`, don't make it. A Sunport
@@ -293,7 +293,7 @@ skill into the agent tools on this computer; run it only when the user asks.
 - `secrets request NAME --agent AGENT_ID --why TEXT` (`--kind file` for a
   file), or `secrets request CREDENTIAL --provider PROVIDER --why TEXT` for one
   of the Sunport's model provider keys, asks the owner, or `--person`, to type
-  a secret into their own signed-in Settings › Approvals. Pass them its link;
+  a secret into their own signed-in Approvals page. Pass them its link;
   never ask for or accept a secret in chat. `approvals check ID` exits 0 once
   it was given; you never see the value. It needs a Sunport on v1.3.72 or later.
 - `permissions list` shows explicit permissions, the user's by default, with
