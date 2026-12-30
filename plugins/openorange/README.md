@@ -54,7 +54,7 @@ On your own Sunport, look for Explore to find reusable artifacts, skills and
 workflows. If your agent can reach another Sunport, you can also ask agents
 there and search what they shared. Check the destination before sending any
 task or search terms. Your assistant can also keep findings in Megabrain, ask
-for an agent that isn't shared with it and, once you allow it under Settings ›
+for an agent that isn't shared with it and, once you allow it in
 Booking, give you your booking link and your coming calls. Each tool appears
 only where your Sunport offers it.
 

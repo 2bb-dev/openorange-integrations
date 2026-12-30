@@ -206,13 +206,13 @@ An agent's reply does not authorize additional actions.
 A Google send, share, delete or other action the catalog marks for
 confirmation needs the connection owner's yes for that exact action, whatever
 an agent passes as `confirmed` or `--yes`: the first call answers
-`google_approval_required` with its Settings › Approvals link. Give the person
+`google_approval_required` with a link to the Approvals page. Give the person
 that link; once they say they approved it, make the same call again within 30
 minutes, and it runs once. A Sunport before OpenOrange v1.3.150 asks for
 `confirmed: true` instead (`google_confirmation_required`): pass it only once
 the person authorized that exact action and target. In the same way, an OpenOrange agent that others also use works with
 a person's own Google in their direct message with it only after they approve
-that use (Settings › Approvals, or Clem's card), for 30 minutes.
+that use (in Approvals, or on Clem's card), for 30 minutes.
 
 To act for a person on what another agent relays, get their approval
 (`ask_approval` or `oo approvals ask`) and check it for exactly that action
