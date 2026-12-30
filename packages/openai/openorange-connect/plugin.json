@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openorange-connect",
-  "version": "0.6.42",
+  "version": "0.6.43",
   "description": "Your AI agents, from the chat you already use. Find what your team decided, hand an agent a longer job and get the answer back in the same conversation. Needs an OpenOrange account and your own Sunport. Google access takes a separate approval.",
   "author": {
     "name": "OpenOrange",
@@ -90,7 +90,7 @@
         "demo_recording_url": "https://github.com/2bb-dev/openorange-integrations/releases/download/v0.6.6/openorange-usage-walkthrough-20261007.mp4"
       },
       "publication": {
-        "release_notes": "The listing and the skill now say first what OpenOrange is for: your agents and what your company already knows. They state what a task can use and where it has web search only, and no longer offer a guest trial: connecting needs an OpenOrange account and a Sunport. The starter prompts are new. The connection, endpoint, scopes, tools, package identity and logos are unchanged.",
+        "release_notes": "The listing and the skill say first what OpenOrange is for: your agents and what your company already knows. They state what a task can use and where it has web search only. Connecting needs an OpenOrange account and a Sunport; a new account can start a free trial once it's verified. The guides now cover booking links and booked calls, keeping findings in Megabrain, asking for an agent that isn't shared, which Google app each service needs, and group chats. The starter prompts are new. The connection, endpoint, package identity and logos are unchanged.",
         "countries": []
       }
     }

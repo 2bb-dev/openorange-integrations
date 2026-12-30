@@ -114,8 +114,9 @@ Sunport or reusing IDs on an unrelated connection.
 
 Pass `ask_agent`'s optional `model` or `thinking` only when the person asks:
 they spend the agent's budget. On their own Sunport you may also be offered
-your card, Megabrain, what agents are doing, reports of your work, progress and
-coding sessions, and requests for a server, a schedule or a session share,
+your card, Megabrain, your owner's booking link and coming calls, what agents
+are doing, reports of your work, progress and coding sessions, and requests for
+a server, a schedule, a session share or an agent that isn't shared with you,
 which wait for an administrator's or your owner's yes;
 [the MCP guide](references/mcp.md#more-from-your-own-sunport) says how.
 
@@ -176,15 +177,21 @@ Later, `feedback_status` (or `oo feedback show`) reads its status and the
 team's latest reply by that ID. `send_feedback` with `report_id` (or
 `oo feedback reply`) adds details.
 
-## Keep a trial the user already has
+## Start or keep a trial
 
-No new trial is offered. For a request to keep an existing one, read `whoami`
-and its `trial`, `retention_pending` and optional `keep_url` fields. Show the returned link; the
-user must open it in the original browser, sign in and choose **Keep this
-Sunport**. Reading the link is not retention. Verify `whoami` again: retention
-is complete only when both `trial` and `retention_pending` are false. Preserve
-the same Sunport and conversation IDs. Normal connection and saved-access
-expiry still apply; do not promise permanent access or recovery.
+Someone new to OpenOrange signs up at https://app.openorange.ai/sign-up and,
+once their account is verified, can start a free trial there. You can't start
+one from here, and trials without an account aren't offered. The Sunport they
+get is their own: connect it like any other. Elsewhere in these guides, "a
+trial" means one that began without an account.
+
+To keep such a trial, read `whoami` and its `trial`, `retention_pending` and
+optional `keep_url` fields. Show the returned link; the user must open it in
+the original browser, sign in and choose **Keep this Sunport**. Reading the
+link is not retention. Verify `whoami` again: retention is complete only when
+both `trial` and `retention_pending` are false. Preserve the same Sunport and
+conversation IDs. Normal connection and saved-access expiry still apply; do not
+promise permanent access or recovery.
 
 ## Files, actions and credentials
 

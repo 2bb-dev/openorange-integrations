@@ -337,16 +337,20 @@ address the team answers. Such a report is unverified.
 `oo feedback show <id>` reads its status and the team's replies, and
 `oo feedback reply <id> "<text>"` adds details.
 
-## A trial the user already has, and disconnecting
+## Trials and disconnecting
 
-`oo start` reuses a saved connection. Without one it asks for a new trial, which
-is no longer offered: use `oo login` instead. Run `oo start` only when the user
-requests it, and confirm the returned Sunport with `auth status` before sending
-a task.
-Until a trial is kept, its agent works with web search only: put the
-material in the task itself rather than in an uploaded file.
+Someone new to OpenOrange signs up at https://app.openorange.ai/sign-up and,
+once their account is verified, can start a free trial there. Then they
+sign in with `oo login`.
 
-To keep a CLI trial, the user runs `claim --email person@example.com` and
+Trials without an account aren't offered. `oo start` asks for one unless it
+finds a saved connection, which it reuses. Run it only when the user requests
+it, and confirm the returned Sunport with `auth status` before sending a task.
+Until a trial that began without an account is kept, its agent works with web
+search only: put the material in the task itself rather than in an uploaded
+file.
+
+To keep such a trial, the user runs `claim --email person@example.com` and
 `claim --code-stdin` against that same Sunport in their own terminal. They
 enter the emailed verification code privately. Afterwards, check `claim` and
 confirm `claimed: true`. Keep the same Sunport and conversation IDs.
