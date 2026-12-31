@@ -199,13 +199,12 @@ Sunport.
 
    > Ask an OpenOrange agent to compare three tools for customer feedback, with sources.
 
-With the client ID `openorange-grok-bot`, which the plugin uses in Grok Bot and
-in Cursor alike, the Sunport names the agent "Grok Bot or Cursor"; without it,
-Grok Bot signs in as Cursor, and the Sunport takes it for Cursor. When Grok Bot
-signs in again, for example after its access expires, choose **Take over** on
-the Sunport to keep the same agent. The sign-in stays on Cursor's servers, never
-on the Bot's computer. Grok Bot's computer can also run the `oo` CLI
-([CLI guide](usage/references/cli.md)).
+With or without the client ID `openorange-grok-bot`, the Sunport names the agent
+"Grok Bot or Cursor", because both apps sign in through Cursor's servers. When
+Grok Bot signs in again, for example after its access expires, choose
+**Take over** on the Sunport to keep the same agent. The sign-in stays on
+Cursor's servers, never on the Bot's computer. Grok Bot's computer can also run
+the `oo` CLI ([CLI guide](usage/references/cli.md)).
 
 ## Buzz Desktop
 
